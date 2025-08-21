@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Search Listings — RoomFindr</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="assets.app.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="search">
+<header class="site-header"><a class="logo" href="index.html">🏠 RoomFindr</a>
+<nav class="nav"><a href="index.html">Home</a><a href="search.html" class="active">Search Listings</a><a href="post.html">Post Listing</a><a href="profile.html">My Account</a><a href="help.html">Help</a></nav>
+<div class="tools"><button id="themeToggle" class="btn">🌓</button></div></header>
+<main class="container">
+  <section class="panel card">
+    <h1>Search</h1>
+    <div class="grid-4">
+      <input id="s_city" class="input" placeholder="City">
+      <input id="s_area" class="input" placeholder="Area/Neighborhood">
+      <input id="s_min" type="number" class="input" placeholder="Min Rent (PKR)">
+      <input id="s_max" type="number" class="input" placeholder="Max Rent (PKR)">
+    </div>
+    <div class="grid-4 mt">
+      <select id="s_type" class="input"><option value="">Any Type</option><option>Private Room</option><option>Shared Room</option><option>Whole Flat</option></select>
+      <select id="s_gender" class="input"><option value="">Any Gender</option><option value="female">Female Only</option><option value="male">Male Only</option><option value="any">Any</option></select>
+      <label class="input"><input id="s_student" type="checkbox"> Only Students</label>
+      <label class="input"><input id="s_verified" type="checkbox"> Verified Listings</label>
+    </div>
+    <div class="actions mt"><button id="runSearch" class="btn primary">Run Search</button><button id="resetSearch" class="btn">Reset</button></div>
+  </section>
+
+  <section class="mt">
+    <h2>Results</h2>
+    <div id="results" class="cards"></div>
+  </section>
+</main>
+<footer class="site-footer"><p>© <span id="year"></span> RoomFindr</p></footer>
+<div id="toast" class="toast" aria-live="polite"></div>
+</body></html>

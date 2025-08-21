@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Post Listing — RoomFindr</title><link rel="stylesheet" href="assets/style.css"/><script defer src="assets/app.js"></script></head><body data-page="post">
+<header class="site-header"><a class="logo" href="index.html">🏠 RoomFindr</a><nav class="nav"><a href="index.html">Home</a><a href="search.html">Search Listings</a><a href="post.html" class="active">Post Listing</a><a href="profile.html">My Account</a><a href="help.html">Help</a></nav><div class="tools"><button id="themeToggle" class="btn">🌓</button></div></header>
+<main class="container">
+  <h1>Post a Room / Flat</h1>
+  <form id="postForm" class="card">
+    <div class="grid-3">
+      <label>Title<input id="p_title" class="input" required></label>
+      <label>City<input id="p_city" class="input" required></label>
+      <label>Area<input id="p_area" class="input"></label>
+    </div>
+    <div class="grid-3">
+      <label>Rent (PKR)<input id="p_rent" type="number" class="input" required></label>
+      <label>Type<select id="p_type" class="input"><option>Private Room</option><option>Shared Room</option><option>Whole Flat</option></select></label>
+      <label>Available From<input id="p_date" type="date" class="input"></label>
+    </div>
+    <div class="grid-3">
+      <label>Gender Preference<select id="p_gender" class="input"><option value="any">Any</option><option value="female">Female Only</option><option value="male">Male Only</option></select></label>
+      <label><input id="p_student" type="checkbox"> Student Only</label>
+      <label><input id="p_verified" type="checkbox"> Verified (ID/Phone)</label>
+    </div>
+    <label>Description<textarea id="p_desc" class="input" rows="4"></textarea></label>
+    <label>Photos<input id="p_photos" type="file" accept="image/*" multiple></label>
+    <div id="preview" class="thumbs"></div>
+    <div class="grid-3 mt">
+      <label>Latitude<input id="p_lat" type="number" step="any" class="input" placeholder="24.8607"></label>
+      <label>Longitude<input id="p_lon" type="number" step="any" class="input" placeholder="67.0011"></label>
+      <div class="actions" style="align-items:end"><button id="geoBtn" type="button" class="btn">Use My Location</button></div>
+    </div>
+    <div class="actions mt"><button class="btn primary" type="submit">Publish Listing</button><button class="btn" type="reset">Reset</button></div>
+  </form>
+  <section class="mt card"><h2>Your Listings</h2><div id="myListings"></div></section>
+</main>
+<footer class="site-footer"><p>© <span id="year"></span> RoomFindr</p></footer>
+<div id="toast" class="toast" aria-live="polite"></div></body></html>

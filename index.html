@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>RoomFindr — Rent & Flatmate Finder</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="logo" href="index.html">🏠 RoomFindr</a>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="search.html">Search Listings</a>
+      <a href="post.html">Post Listing</a>
+      <a href="profile.html">My Account</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <div class="tools">
+      <button id="themeToggle" class="btn">🌓</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <h1>Find affordable rooms & flatmates</h1>
+      <p class="lead">Search by city/area, budget, and preferences. Verified listings. Filters for students, females, and more.</p>
+      <form id="quickSearch" class="search-form">
+        <input id="qs_city" class="input" placeholder="City (e.g., Lahore)" />
+        <input id="qs_area" class="input" placeholder="Area (optional)" />
+        <input id="qs_budget" type="number" class="input" placeholder="Max Rent (PKR)" />
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="features grid-3 mt">
+      <div class="card"><h3>Verified Listings</h3><p>Owners verify identity and phone for trust.</p></div>
+      <div class="card"><h3>Flatmate Preferences</h3><p>Search by student-only, female-only, age & habits.</p></div>
+      <div class="card"><h3>Save favorites</h3><p>Bookmark listings and contact later.</p></div>
+    </section>
+
+    <section class="mt card">
+      <h2>Recent Listings</h2>
+      <div id="recentGrid" class="cards"></div>
+    </section>
+
+    <section class="mt card">
+      <h2>Map (nearby)</h2>
+      <div id="map" style="height:320px;border-radius:8px;overflow:hidden"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© <span id="year"></span> RoomFindr</p></footer>
+  <div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>
